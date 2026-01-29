@@ -12,7 +12,7 @@ from send_email import send_password
 
 mail = Mail()
 
-auth_route = Blueprint('auth_route', __name__)
+auth_routes = Blueprint('auth_routes', __name__)
 
 ################################## Login Route ##################################
 class Login(MethodView):
@@ -64,7 +64,7 @@ class Login(MethodView):
                 return render_template("auth_ui/login.html")
         
 
-auth_route.add_url_rule('/login', view_func=Login.as_view("login"), methods=['GET','POST'])
+auth_routes.add_url_rule('/login', view_func=Login.as_view("login"), methods=['GET','POST'])
 
 #################################### Registration Route ####################################
 class Registration(MethodView):
@@ -102,7 +102,7 @@ class Registration(MethodView):
         else:
             return render_template("auth_ui/registration.html")
             
-auth_route.add_url_rule('/registration', view_func=Registration.as_view("register"), methods=['GET','POST'])
+auth_routes.add_url_rule('/registration', view_func=Registration.as_view("register"), methods=['GET','POST'])
 
 
 #################################### Forget Password Route ####################################
@@ -132,7 +132,7 @@ class ForgetPassword(MethodView):
         except Exception as e:
             flash(f"An error occurred: {str(e)}", "danger")
             return redirect('/forgetpassword')
-auth_route.add_url_rule('/forgetpassword', view_func=ForgetPassword.as_view("forgetpassword"), methods=['GET','POST'])
+auth_routes.add_url_rule('/forgetpassword', view_func=ForgetPassword.as_view("forgetpassword"), methods=['GET','POST'])
 
 
 #################################### Logout Route ####################################
@@ -141,4 +141,4 @@ class Logout(MethodView):
         session.clear()
         flash("You have been logged out", "info")
         return redirect('/login')
-auth_route.add_url_rule('/logout', view_func=Logout.as_view("logout"), methods=['GET'])
+auth_routes.add_url_rule('/logout', view_func=Logout.as_view("logout"), methods=['GET'])

@@ -3,13 +3,13 @@ from dotenv import load_dotenv
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
-
+from models import db
+from routes.test_routes import test_routes
 from routes.auth_routes import auth_routes
 
 
 load_dotenv()
 
-db = SQLAlchemy()
 
 def create_app():
     app = Flask(__name__)
@@ -30,12 +30,13 @@ def create_app():
     
 
 
-    db.init_app(app)
-    Migrate(app, db)
+    #b.init_app(app)
+    #Migrate(app, db)
 
 
     #Route registration
     app.register_blueprint(auth_routes)
+    app.register_blueprint(test_routes)
     
 
     return app
