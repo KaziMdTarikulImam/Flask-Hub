@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
-from models import db
+from utils.models import db
 from routes.test_routes import test_routes
 from routes.auth_routes import auth_routes
 

@@ -4,7 +4,7 @@ from flask import current_app
 from flask.cli import load_dotenv
 from flask_mail import Mail
 
-from models import User
+from utils.models import User
 
 
 load_dotenv()

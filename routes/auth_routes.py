@@ -7,8 +7,8 @@ from flask.views import MethodView
 from flask_mail import Mail, Message
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from models import User, db
-from send_email import send_password
+from utils.models import User, db
+from utils.send_email import send_password
 
 mail = Mail()
 
