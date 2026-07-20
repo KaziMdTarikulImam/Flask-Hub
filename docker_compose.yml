@@ -1,7 +1,7 @@
 version: "3.8"
 
 services:
-  flask-app:
+  flask-hub:
     build: .
     container_name: flask-hub
     ports:
